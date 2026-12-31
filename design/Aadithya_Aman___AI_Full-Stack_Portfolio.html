@@ -1,0 +1,911 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aadithya Aman — Full-Stack AI Engineer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f6bee4e1ebea7503===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-crimson': '#E0323C',
+        'grey-score': '#9A9CA6',
+        'grey-rule': '#3A3B40',
+        'light-primary': '#A1001C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#C81E2E',
+        'light-on-primary-container': '#FFDEDC',
+        'light-secondary': '#A23C3C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FC817E',
+        'light-on-secondary-container': '#73191D',
+        'light-tertiary': '#00556E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#006F8E',
+        'light-on-tertiary-container': '#C4EBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#271717',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#F1D3D1',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0EF',
+        'light-surface-container': '#FFE9E7',
+        'light-surface-container-high': '#FFE1DF',
+        'light-surface-container-highest': '#FADCDA',
+        'light-on-surface': '#271717',
+        'light-surface-variant': '#FFDAD8',
+        'light-on-surface-variant': '#5B403E',
+        'light-outline': '#906F6D',
+        'light-outline-variant': '#E4BDBB',
+        'light-inverse-surface': '#3E2C2B',
+        'light-inverse-on-surface': '#FFEDEB',
+        'light-inverse-primary': '#FFB3AF',
+        'dark-primary': '#FFB3AF',
+        'dark-on-primary': '#68000E',
+        'dark-primary-container': '#C81E2E',
+        'dark-on-primary-container': '#FFDEDC',
+        'dark-secondary': '#FFB3AF',
+        'dark-on-secondary': '#630D13',
+        'dark-secondary-container': '#852729',
+        'dark-on-secondary-container': '#FF9E9A',
+        'dark-tertiary': '#82D1F3',
+        'dark-on-tertiary': '#003546',
+        'dark-tertiary-container': '#006F8E',
+        'dark-on-tertiary-container': '#C4EBFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1E0F0F',
+        'dark-on-background': '#FADCDA',
+        'dark-surface': '#1E0F0F',
+        'dark-surface-dim': '#1E0F0F',
+        'dark-surface-bright': '#483433',
+        'dark-surface-container-lowest': '#180A0A',
+        'dark-surface-container-low': '#271717',
+        'dark-surface-container': '#2C1B1A',
+        'dark-surface-container-high': '#372625',
+        'dark-surface-container-highest': '#43302F',
+        'dark-on-surface': '#FADCDA',
+        'dark-surface-variant': '#5B403E',
+        'dark-on-surface-variant': '#E4BDBB',
+        'dark-outline': '#AB8886',
+        'dark-outline-variant': '#5B403E',
+        'dark-inverse-surface': '#FADCDA',
+        'dark-inverse-on-surface': '#3E2C2B',
+        'dark-inverse-primary': '#BC1227',
+      },
+      borderRadius: {
+        'none': '0px',
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Space Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['96px', { lineHeight: '96px', letterSpacing: '-3px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.5px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'letter-kinetic': '360ms',
+        'drawer-enter': '280ms',
+        'drawer-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'letter-kinetic': '0ms',
+        'drawer-enter': '0ms',
+        'drawer-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'letter-kinetic': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'drawer-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+
+    /* Subtle dark red-tinted architectural atmosphere & grey scoring grid */
+    .crimson-atmosphere {
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% 0%, rgba(200, 30, 46, 0.16), transparent 70%),
+        linear-gradient(to right, rgba(58, 59, 64, 0.18) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(58, 59, 64, 0.12) 1px, transparent 1px);
+      background-size: 100% 100%, 96px 96px, 96px 96px;
+    }
+
+    /* Kinetic AADITHYA letterforms (transform & opacity only) */
+    @keyframes letterDropIn {
+      0% {
+        opacity: 0;
+        transform: translateY(36px) scale(0.92);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes letterWave {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      45% {
+        transform: translateY(-18px) scale(1.08);
+      }
+    }
+
+    @keyframes marqueeSlide {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .kinetic-letter {
+      display: inline-block;
+      will-change: transform, opacity;
+      animation: letterDropIn 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+      transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease-out;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .kinetic-letter.is-waving {
+      animation: letterWave 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .kinetic-marquee-track {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marqueeSlide 24s linear infinite;
+    }
+
+    .kinetic-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Slide-over drawer entrance */
+    dialog[open].drawer-panel {
+      animation: drawerSlideIn 280ms cubic-bezier(0.2, 0, 0, 1) forwards;
+    }
+
+    @keyframes drawerSlideIn {
+      from {
+        opacity: 0;
+        transform: translateX(32px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .kinetic-letter,
+      .kinetic-letter.is-waving,
+      .kinetic-marquee-track,
+      dialog[open].drawer-panel {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-dark-background text-dark-on-background font-body antialiased selection:bg-dark-primary-container selection:text-dark-on-primary-container">
+
+  <div class="min-h-screen crimson-atmosphere flex flex-col">
+
+    <!-- Persistent Top Navigation -->
+    <header class="sticky top-0 z-30 bg-dark-surface-container-lowest/95 border-b border-grey-rule">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="#top" class="flex items-center gap-gutter-sm group">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-display font-bold text-title-lg border border-accent-crimson transition-transform duration-state-change ease-state-change group-hover:scale-105">A</span>
+          <span class="font-label text-label-lg text-dark-on-surface tracking-wider">AADITHYA.AMAN</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="#experience" class="font-label text-label-sm text-grey-score hover:text-dark-primary transition-colors duration-state-change">Experience</a>
+          <a href="#skills" class="font-label text-label-sm text-grey-score hover:text-dark-primary transition-colors duration-state-change">Skills</a>
+          <a href="#education" class="font-label text-label-sm text-grey-score hover:text-dark-primary transition-colors duration-state-change">Education</a>
+          <a href="#certifications" class="font-label text-label-sm text-grey-score hover:text-dark-primary transition-colors duration-state-change">Certifications</a>
+        </nav>
+
+        <!-- COMPONENT: button-with-icon -->
+        <button id="nav-chat-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openChatDrawer()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md md:px-gutter-lg py-2.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg border border-accent-crimson transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">forum</span>
+          <span data-design-text-token="label-lg">Chat About Me</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- HERO SECTION: Kinetic AADITHYA Typography (Zero Images) -->
+      <section class="border-b border-grey-rule">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12 md:py-section flex flex-col gap-gutter-xl">
+
+          <!-- Top status line -->
+          <div class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-grey-rule">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-accent-crimson text-[18px]" aria-hidden="true">terminal</span>
+              <span class="font-label text-label-sm text-grey-score uppercase">Full-Stack AI Engineer · Bengaluru, India</span>
+            </div>
+            <button id="replay-wave-btn" type="button" onclick="triggerLetterWave()" class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-dark-primary hover:text-dark-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">animation</span>
+              <span>Replay Letter Wave</span>
+            </button>
+          </div>
+
+          <!-- Monumental Kinetic Name Stage -->
+          <div id="kinetic-stage" class="py-6 md:py-10 border-b border-grey-rule overflow-hidden">
+            <p class="font-label text-label-sm text-grey-score mb-gutter-sm">INTERACTIVE TYPE STAGE — HOVER OR CLICK ANY LETTER</p>
+            <h1 aria-label="AADITHYA" class="font-display font-bold text-display-lg-mobile md:text-display-xl text-dark-on-surface flex flex-wrap items-baseline gap-1 md:gap-3 leading-none">
+              <span class="kinetic-letter text-accent-crimson" data-index="0" style="animation-delay: 0ms;">A</span>
+              <span class="kinetic-letter" data-index="1" style="animation-delay: 60ms;">A</span>
+              <span class="kinetic-letter" data-index="2" style="animation-delay: 120ms;">D</span>
+              <span class="kinetic-letter text-dark-primary" data-index="3" style="animation-delay: 180ms;">I</span>
+              <span class="kinetic-letter" data-index="4" style="animation-delay: 240ms;">T</span>
+              <span class="kinetic-letter" data-index="5" style="animation-delay: 300ms;">H</span>
+              <span class="kinetic-letter" data-index="6" style="animation-delay: 360ms;">Y</span>
+              <span class="kinetic-letter text-accent-crimson" data-index="7" style="animation-delay: 420ms;">A</span>
+            </h1>
+            <div class="mt-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+              <p class="font-headline text-headline-md text-dark-on-surface-variant">Aman — Architecting Multi-Agent &amp; RAG Systems</p>
+              <span class="font-label text-label-sm text-grey-score" id="active-letter-readout">GLYPH: A · READY</span>
+            </div>
+          </div>
+
+          <!-- Summary & Dual CTAs -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <p class="font-body text-body-lg text-dark-on-surface-variant max-w-prose text-pretty">
+                Full-Stack AI Engineer with 6+ years of software development experience, including 4+ years integrating Generative AI into enterprise systems. Proven track record architecting scalable RAG pipelines, FastAPI backends, and LangGraph multi-agent platforms serving 10,000+ active users across AWS and Azure.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-md">
+                <!-- COMPONENT: button-primary -->
+                <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="openChatDrawer()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg border border-accent-crimson transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-lg">Ask AI About Me</span>
+                </button>
+
+                <!-- COMPONENT: button-secondary -->
+                <a href="#experience" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-dark-surface-container text-dark-on-surface font-label text-label-lg border border-grey-rule transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:bg-dark-surface-container-high focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary">
+                  <span data-design-text-token="label-lg">View Experience</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Grey-Scored Impact Metrics -->
+            <div class="lg:col-span-5 grid grid-cols-2 border border-grey-rule rounded-md bg-dark-surface-container-low overflow-hidden">
+              <div class="p-gutter-lg border-r border-b border-grey-rule flex flex-col gap-gutter-xs">
+                <span class="font-display font-bold text-headline-lg-mobile md:text-headline-lg text-dark-primary tabular-nums">6+ Yrs</span>
+                <span class="font-label text-label-sm text-grey-score">Software &amp; AI Eng</span>
+              </div>
+              <div class="p-gutter-lg border-b border-grey-rule flex flex-col gap-gutter-xs">
+                <span class="font-display font-bold text-headline-lg-mobile md:text-headline-lg text-dark-on-surface tabular-nums">189+</span>
+                <span class="font-label text-label-sm text-grey-score">Multi-Agent Flows</span>
+              </div>
+              <div class="p-gutter-lg border-r border-grey-rule flex flex-col gap-gutter-xs">
+                <span class="font-display font-bold text-headline-lg-mobile md:text-headline-lg text-dark-on-surface tabular-nums">10,000+</span>
+                <span class="font-label text-label-sm text-grey-score">Active Portal Users</span>
+              </div>
+              <div class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <span class="font-display font-bold text-headline-lg-mobile md:text-headline-lg text-dark-primary tabular-nums">40%+</span>
+                <span class="font-label text-label-sm text-grey-score">Lighthouse Speedup</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- KINETIC ALPHABET TICKER (Pure Typography, Grey Scored) -->
+      <div class="border-b border-grey-rule bg-dark-surface-container-lowest py-3 overflow-hidden" aria-hidden="true">
+        <div class="kinetic-marquee-track font-label text-label-sm text-grey-score tracking-widest">
+          <span class="px-6">A · A · D · I · T · H · Y · A  //  LANGGRAPH  //  RAG PIPELINES  //  FASTAPI  //  REACT &amp; NEXT.JS  //  KATA &amp; FIRECRACKER MICROVMS  // </span>
+          <span class="px-6">A · A · D · I · T · H · Y · A  //  LANGGRAPH  //  RAG PIPELINES  //  FASTAPI  //  REACT &amp; NEXT.JS  //  KATA &amp; FIRECRACKER MICROVMS  // </span>
+        </div>
+      </div>
+
+      <!-- EXPERIENCE SECTION -->
+      <section id="experience" class="border-b border-grey-rule">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12 md:py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md pb-gutter-md border-b border-grey-rule">
+            <div>
+              <span class="font-label text-label-sm text-dark-primary">HARMAN INTERNATIONAL · BENGALURU</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface mt-1">Engineering Experience</h2>
+            </div>
+            <span class="font-label text-label-sm text-grey-score">DEC 2020 — PRESENT</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-lg">
+            <!-- Role 1: Senior Software Engineer -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg md:p-gutter-xl rounded-md bg-dark-surface-container-low border border-grey-rule flex flex-col gap-gutter-md">
+              <header class="flex flex-wrap items-baseline justify-between gap-gutter-sm pb-gutter-md border-b border-grey-rule">
+                <div>
+                  <span class="font-label text-label-sm text-dark-primary" data-design-text-token="label-sm">MAR 2024 — PRESENT</span>
+                  <h3 class="font-title text-title-lg text-dark-on-surface mt-1" data-design-text-token="title-lg">Senior Software Engineer (AI Full-Stack)</h3>
+                </div>
+                <span class="font-label text-label-sm text-grey-score">TEAM LEAD · 6 ENGINEERS</span>
+              </header>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="p-gutter-md rounded bg-dark-surface-container border border-grey-rule">
+                  <p class="font-label text-label-sm text-dark-primary mb-1">189+ Multi-Agent Platform</p>
+                  <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                    Led 6 engineers to build a unified enterprise AI portal consolidating 189+ SDLC and Data Engineering workflows for 10,000+ active users.
+                  </p>
+                </div>
+                <div class="p-gutter-md rounded bg-dark-surface-container border border-grey-rule">
+                  <p class="font-label text-label-sm text-dark-primary mb-1">Agentic UI Delivery Pipeline</p>
+                  <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                    Created a 3-phase human-in-the-loop pipeline (Design System, Wireframe, UI Dev &amp; Playwright Verification) generating ~90% production-ready React + Tailwind code.
+                  </p>
+                </div>
+                <div class="p-gutter-md rounded bg-dark-surface-container border border-grey-rule">
+                  <p class="font-label text-label-sm text-dark-primary mb-1">RAG, Routing &amp; EKS Security</p>
+                  <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                    Engineered custom chunking across Pinecone, Qdrant, and PGVector; routed models via LiteLLM &amp; OmniRouter with Langfuse observability on Amazon EKS.
+                  </p>
+                </div>
+                <div class="p-gutter-md rounded bg-dark-surface-container border border-grey-rule">
+                  <p class="font-label text-label-sm text-dark-primary mb-1">Sandboxed Local LLMs</p>
+                  <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                    Deploying local LLMs on Intel Xeon servers inside isolated Kata Containers and Firecracker MicroVMs for safe autonomous long-horizon agents.
+                  </p>
+                </div>
+              </div>
+
+              <footer class="pt-gutter-sm border-t border-grey-rule flex items-center justify-end">
+                <button type="button" onclick="askPresetQuestion(&#39;Tell me about Aadithya\&#39;s Senior Software Engineer role at Harman&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-dark-primary hover:underline">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
+                  <span data-design-text-token="label-lg">Ask AI about this role</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Role 2 & Role 3 in 2-column grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-dark-surface-container-low border border-grey-rule flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="pb-gutter-sm border-b border-grey-rule">
+                    <span class="font-label text-label-sm text-grey-score" data-design-text-token="label-sm">JAN 2022 — FEB 2024</span>
+                    <h3 class="font-title text-title-lg text-dark-on-surface mt-1" data-design-text-token="title-lg">Software Engineer</h3>
+                  </header>
+                  <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-dark-on-surface-variant">
+                    <li>• Built an AI Recruitment Agent cutting RMG screening from 2+ weeks to a top-10 shortlist.</li>
+                    <li>• Built Microsoft Teams Call Summarization frontend using TeamsJS for sales teams.</li>
+                    <li>• Delivered accessible React/Next.js apps from Figma, cutting Lighthouse load times by 40%+.</li>
+                    <li>• Migrated License Manager APIs to Node.js, MongoDB &amp; GraphQL (-38% latency).</li>
+                  </ul>
+                </div>
+                <footer class="pt-gutter-sm border-t border-grey-rule flex items-center justify-end">
+                  <button type="button" onclick="askPresetQuestion(&#39;What did Aadithya build as a Software Engineer from 2022 to 2024?&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-dark-primary hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
+                    <span data-design-text-token="label-lg">Ask AI about this role</span>
+                  </button>
+                </footer>
+              </article>
+
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full p-gutter-lg rounded-md bg-dark-surface-container-low border border-grey-rule flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-md">
+                  <header class="pb-gutter-sm border-b border-grey-rule">
+                    <span class="font-label text-label-sm text-grey-score" data-design-text-token="label-sm">DEC 2020 — DEC 2021</span>
+                    <h3 class="font-title text-title-lg text-dark-on-surface mt-1" data-design-text-token="title-lg">Associate Software Engineer</h3>
+                  </header>
+                  <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-dark-on-surface-variant">
+                    <li>• Maintained zero-downtime deployment pipelines via GitOps CI/CD across AWS and Azure for DEV and PROD environments.</li>
+                    <li>• Built cross-platform iOS and Android applications using Angular, Capacitor, and Ionic Framework via TestFlight and Android Studio.</li>
+                  </ul>
+                </div>
+                <footer class="pt-gutter-sm border-t border-grey-rule flex items-center justify-end">
+                  <button type="button" onclick="askPresetQuestion(&#39;What was Aadithya\&#39;s work as an Associate Software Engineer?&#39;)" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-dark-primary hover:underline">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chat_bubble</span>
+                    <span data-design-text-token="label-lg">Ask AI about this role</span>
+                  </button>
+                </footer>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TECHNICAL SKILLS SECTION -->
+      <section id="skills" class="border-b border-grey-rule">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12 md:py-section flex flex-col gap-gutter-xl">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md pb-gutter-md border-b border-grey-rule">
+            <div>
+              <span class="font-label text-label-sm text-dark-primary">CAPABILITIES MATRIX</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface mt-1">Technical Stack</h2>
+            </div>
+            <span class="font-label text-label-sm text-grey-score">AI · FRONTEND · BACKEND · CLOUD</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <div class="p-gutter-lg rounded-md bg-dark-surface-container-low border border-grey-rule flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-dark-on-surface pb-gutter-sm border-b border-grey-rule">AI &amp; Data</h3>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">GPT / Claude / Azure OpenAI</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Local LLMs</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">LangGraph</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">LangChain</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">RAG Pipelines</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">PGVector / Pinecone / Qdrant / FAISS</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">LiteLLM / OmniRouter</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Langfuse</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Agentic Memory</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg rounded-md bg-dark-surface-container-low border border-grey-rule flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-dark-on-surface pb-gutter-sm border-b border-grey-rule">Frontend &amp; UI/UX</h3>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">React.js</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Next.js</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">TypeScript</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Tailwind CSS</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Figma &amp; LLD</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Angular / Ionic</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Playwright</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">ARIA / WCAG</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">TeamsJS</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg rounded-md bg-dark-surface-container-low border border-grey-rule flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-dark-on-surface pb-gutter-sm border-b border-grey-rule">Backend</h3>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">FastAPI</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Python</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Node.js</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">GraphQL &amp; REST</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">PostgreSQL</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">MongoDB</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Redis</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">SSE &amp; WebSockets</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">RBAC</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-lg rounded-md bg-dark-surface-container-low border border-grey-rule flex flex-col gap-gutter-md">
+              <h3 class="font-title text-title-lg text-dark-on-surface pb-gutter-sm border-b border-grey-rule">Cloud &amp; DevOps</h3>
+              <div class="flex flex-wrap gap-gutter-sm">
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">AWS (EKS, ECS)</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Azure (AKS, App Services)</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Kubernetes &amp; Docker</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Kata Containers</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">Firecracker MicroVMs</span>
+                <span class="px-3 py-1.5 rounded-sm bg-dark-surface-container-high text-dark-on-surface border border-grey-rule font-label text-label-sm">GitOps &amp; MLOps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EDUCATION & CERTIFICATIONS SECTION -->
+      <section id="education" class="border-b border-grey-rule">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12 md:py-section grid grid-cols-1 lg:grid-cols-2 gap-gutter-xl">
+
+          <!-- Education Column -->
+          <div class="flex flex-col gap-gutter-lg">
+            <div class="pb-gutter-md border-b border-grey-rule">
+              <span class="font-label text-label-sm text-dark-primary">ACADEMIC FOUNDATION</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface mt-1">Education</h2>
+            </div>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-dark-surface-container border border-grey-rule flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-grey-rule">
+                <span class="font-label text-label-sm text-dark-primary uppercase" data-design-text-token="label-sm">Graduated May 2020</span>
+                <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Bachelor of Engineering — Information Science</h3>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Sapthagiri College of Engineering, Bengaluru
+                </p>
+                <p class="font-label text-label-sm text-grey-score">
+                  Placeholder slot ready for honors, thesis, or key coursework additions.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Certifications Column -->
+          <div id="certifications" class="flex flex-col gap-gutter-lg">
+            <div class="pb-gutter-md border-b border-grey-rule">
+              <span class="font-label text-label-sm text-dark-primary">VERIFIED CREDENTIALS</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface mt-1">Certifications</h2>
+            </div>
+
+            <!-- COMPONENT: card-elevated -->
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="p-gutter-lg rounded-md bg-dark-surface-container border border-grey-rule flex flex-col gap-gutter-sm">
+              <header class="flex flex-col gap-gutter-xs pb-gutter-sm border-b border-grey-rule">
+                <span class="font-label text-label-sm text-dark-primary uppercase" data-design-text-token="label-sm">Issued Dec 2025</span>
+                <h3 class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">AWS Certified AI Practitioner</h3>
+              </header>
+              <div class="flex flex-col gap-gutter-xs">
+                <p class="font-body text-body-md text-dark-on-surface-variant" data-design-text-token="body-md">
+                  Amazon Web Services — Generative AI, foundation models, and responsible cloud AI architecture.
+                </p>
+                <p class="font-label text-label-sm text-grey-score">
+                  Placeholder slot ready for upcoming cloud or Kubernetes certifications.
+                </p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- AI CHAT REDIRECTION CALLOUT -->
+      <section class="bg-dark-surface-container-lowest">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-12 md:py-section flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm max-w-prose">
+            <span class="font-label text-label-sm text-dark-primary">SCOPED AI ASSISTANT</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-dark-on-surface text-balance">Have questions about my work?</h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty">
+              Launch the interactive assistant to ask about my 6+ years of full-stack AI engineering, multi-agent systems, education, or certifications. Off-topic questions are automatically filtered out.
+            </p>
+          </div>
+          <!-- COMPONENT: button-with-icon -->
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" onclick="openChatDrawer()" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-4 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg border border-accent-crimson transition-transform duration-state-change ease-state-change hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-lg">Open AI Chat Drawer</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-grey-rule bg-dark-surface-container-lowest">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md">
+        <span class="font-label text-label-sm text-grey-score">AADITHYA AMAN · BENGALURU, INDIA</span>
+        <div class="flex flex-wrap items-center gap-gutter-lg font-label text-label-sm text-grey-score">
+          <a href="mailto:aadithya4aman@gmail.com" class="hover:text-dark-primary transition-colors duration-state-change">aadithya4aman@gmail.com</a>
+          <span>+91-9591572866</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- SLIDE-OVER AI CHAT DRAWER -->
+  <!-- COMPONENT: drawer-right -->
+  <dialog id="ai-chat-drawer" data-component-id="drawer-right" data-component-type="drawer" data-component-variant="right" aria-labelledby="drawer-right-01-title" class="drawer-panel m-0 ml-auto h-full max-h-none w-full max-w-md bg-dark-surface-container-lowest text-dark-on-surface border-l border-grey-rule p-0 backdrop:bg-dark-surface-dim/80">
+    <div class="h-full flex flex-col">
+      <header class="flex items-center justify-between px-gutter-lg py-gutter-md border-b border-grey-rule bg-dark-surface-container-low shrink-0">
+        <div>
+          <h2 id="drawer-right-01-title" class="font-title text-title-lg text-dark-on-surface" data-design-text-token="title-lg">Ask About Aadithya</h2>
+          <p class="font-label text-label-sm text-grey-score" data-design-text-token="label-sm">STRICTLY SCOPED TO RESUME &amp; PROFILE</p>
+        </div>
+        <!-- COMPONENT: button-icon -->
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" onclick="closeChatDrawer()" aria-label="Close AI chat drawer" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-dark-surface-container text-dark-on-surface border border-grey-rule transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:text-dark-primary">
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </header>
+
+      <!-- Suggested Prompt Chips -->
+      <div class="px-gutter-lg py-gutter-md border-b border-grey-rule bg-dark-surface-container-low/50 flex flex-wrap gap-gutter-xs shrink-0">
+        <!-- COMPONENT: chip-with-icon -->
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="askPresetQuestion(&#39;What is Aadithya\&#39;s experience with LangGraph and RAG?&#39;)" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-primary border border-grey-rule font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-sm">LangGraph &amp; RAG</span>
+        </button>
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="askPresetQuestion(&#39;Tell me about his education and AWS certification&#39;)" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-primary border border-grey-rule font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">school</span>
+          <span data-design-text-token="label-sm">Education &amp; Cert</span>
+        </button>
+        <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="askPresetQuestion(&#39;What frontend and backend technologies does he use?&#39;)" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-dark-surface-container text-dark-primary border border-grey-rule font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-dark-primary hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">code</span>
+          <span data-design-text-token="label-sm">Full-Stack Skills</span>
+        </button>
+      </div>
+
+      <!-- Chat Message History -->
+      <div id="chat-messages" class="flex-1 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="p-gutter-md rounded-md bg-dark-surface-container border border-grey-rule flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-dark-primary">Aadithya AI</span>
+          <p class="font-body text-body-md text-dark-on-surface-variant">
+            Hi! I can answer questions about Aadithya Aman&#39;s experience at Harman International, his AI &amp; Full-Stack tech stack, education, and AWS certification. Questions unrelated to Aadithya will be declined.
+          </p>
+        </div>
+      </div>
+
+      <!-- Chat Input Footer -->
+      <form id="chat-form" onsubmit="handleChatSubmit(event)" class="p-gutter-lg border-t border-grey-rule bg-dark-surface-container-low flex flex-col gap-gutter-sm shrink-0">
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-grey-score" data-design-text-token="label-sm">Ask a question about Aadithya</span>
+          <div class="flex items-center gap-gutter-sm">
+            <input id="chat-input" type="text" placeholder="e.g., How did he scale to 10,000+ users?" required class="flex-1 px-gutter-md py-2.5 rounded bg-dark-surface-container text-dark-on-surface placeholder:text-grey-score border border-grey-rule font-body text-body-md focus:border-accent-crimson focus:ring-1 focus:ring-accent-crimson focus:outline-none">
+            <button type="submit" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-label-lg border border-accent-crimson hover:scale-[1.02] active:scale-[0.98] transition-transform duration-state-change">
+              <span data-design-text-token="label-lg">Send</span>
+            </button>
+          </div>
+        </label>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    // 1. Kinetic AADITHYA Letter Choreography
+    const letters = Array.from(document.querySelectorAll('.kinetic-letter'));
+    const readout = document.getElementById('active-letter-readout');
+    const stage = document.getElementById('kinetic-stage');
+
+    const letterStories = [
+      'A — AI & Agentic Systems (189+ Workflows)',
+      'A — Architecture (FastAPI + Amazon EKS)',
+      'D — Design Systems & Figma to React',
+      'I — Isolated MicroVMs (Kata & Firecracker)',
+      'T — TypeScript, Tailwind & TeamsJS',
+      'H — Harman International (Senior AI Engineer)',
+      'Y — Years of Experience (6+ Software, 4+ GenAI)',
+      'A — AWS Certified AI Practitioner (Dec 2025)'
+    ];
+
+    function triggerLetterWave() {
+      letters.forEach((el, idx) => {
+        el.classList.remove('is-waving');
+        void el.offsetWidth;
+        el.style.animationDelay = `${idx * 65}ms`;
+        el.classList.add('is-waving');
+      });
+    }
+
+    letters.forEach((el, idx) => {
+      el.addEventListener('mouseenter', () => {
+        el.style.transform = 'translateY(-14px) scale(1.12) rotate(-2deg)';
+        if (readout) readout.textContent = letterStories[idx];
+      });
+      el.addEventListener('mouseleave', () => {
+        el.style.transform = '';
+      });
+      el.addEventListener('click', () => {
+        triggerLetterWave();
+        if (readout) readout.textContent = letterStories[idx];
+      });
+    });
+
+    if (stage) {
+      stage.addEventListener('mousemove', (e) => {
+        const rect = stage.getBoundingClientRect();
+        const mouseX = e.clientX;
+        letters.forEach((el) => {
+          const lRect = el.getBoundingClientRect();
+          const centerX = lRect.left + lRect.width / 2;
+          const dist = Math.abs(mouseX - centerX);
+          if (dist < 140) {
+            const lift = ((140 - dist) / 140) * -14;
+            const scale = 1 + ((140 - dist) / 140) * 0.1;
+            el.style.transform = `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+          } else if (!el.matches(':hover')) {
+            el.style.transform = '';
+          }
+        });
+      });
+      stage.addEventListener('mouseleave', () => {
+        letters.forEach((el) => { el.style.transform = ''; });
+      });
+    }
+
+    // 2. Slide-Over AI Chat Drawer + Strictly Scoped Q&A Engine
+    const drawer = document.getElementById('ai-chat-drawer');
+    const chatMessages = document.getElementById('chat-messages');
+    const chatInput = document.getElementById('chat-input');
+
+    function openChatDrawer() {
+      if (drawer && !drawer.open) {
+        drawer.showModal();
+      }
+    }
+
+    function closeChatDrawer() {
+      if (drawer && drawer.open) {
+        drawer.close();
+      }
+    }
+
+    if (drawer) {
+      drawer.addEventListener('click', (e) => {
+        if (e.target === drawer) closeChatDrawer();
+      });
+    }
+
+    function appendMessage(sender, text, isRefusal = false) {
+      const bubble = document.createElement('div');
+      bubble.className = sender === 'You'
+        ? 'p-gutter-md rounded-md bg-dark-surface-container-high border border-grey-rule ml-6 flex flex-col gap-gutter-xs'
+        : `p-gutter-md rounded-md ${isRefusal ? 'bg-dark-error-container/30 border-accent-crimson' : 'bg-dark-surface-container border-grey-rule'} border mr-4 flex flex-col gap-gutter-xs`;
+
+      const label = document.createElement('span');
+      label.className = `font-label text-label-sm ${sender === 'You' ? 'text-grey-score' : 'text-dark-primary'}`;
+      label.textContent = sender;
+
+      const body = document.createElement('p');
+      body.className = 'font-body text-body-md text-dark-on-surface-variant';
+      body.textContent = text;
+
+      bubble.appendChild(label);
+      bubble.appendChild(body);
+      chatMessages.appendChild(bubble);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function getScopedAnswer(rawQuery) {
+      const q = rawQuery.toLowerCase().trim();
+
+      const aboutKeywords = [
+        'aadithya', 'aman', 'he', 'him', 'his', 'you', 'your', 'me', 'my',
+        'experience', 'work', 'job', 'role', 'harman', 'senior', 'engineer', 'lead', 'team',
+        'ai', 'genai', 'generative', 'llm', 'rag', 'langgraph', 'langchain', 'langfuse', 'litellm', 'omnirouter',
+        'pinecone', 'qdrant', 'pgvector', 'faiss', 'agent', 'agentic', 'workflow', '189', '10,000', '10000',
+        'kata', 'firecracker', 'microvm', 'xeon', 'sandbox',
+        'frontend', 'ui', 'ux', 'react', 'next', 'tailwind', 'figma', 'typescript', 'javascript', 'playwright', 'angular', 'ionic', 'teamsjs', 'lighthouse', 'accessibility', 'aria',
+        'backend', 'fastapi', 'python', 'node', 'graphql', 'rest', 'postgres', 'mongodb', 'redis', 'rbac', 'eks', 'aws', 'azure', 'kubernetes', 'docker', 'gitops', 'cicd', 'cloud',
+        'education', 'degree', 'college', 'sapthagiri', 'bachelor', 'information science', '2020',
+        'certification', 'certified', 'practitioner', '2025',
+        'contact', 'email', 'phone', 'linkedin', 'github', 'location', 'bengaluru', 'bangalore', 'india',
+        'skills', 'stack', 'tech', 'summary', 'background', 'resume', 'portfolio', 'recruitment', 'forecast', 'license'
+      ];
+
+      const isGreeting = /^(hi|hello|hey|greetings|who are you|help)\b/.test(q);
+      const isAboutAadithya = aboutKeywords.some((kw) => q.includes(kw));
+
+      if (!isAboutAadithya && !isGreeting) {
+        return {
+          refusal: true,
+          text: "I'm strictly scoped to answering questions about Aadithya Aman—his engineering experience, AI/Full-Stack skills, education, and certifications. I can't answer off-topic questions. Try asking about his work at Harman International, his RAG & LangGraph architecture, or his AWS certification!"
+        };
+      }
+
+      if (isGreeting && !isAboutAadithya) {
+        return {
+          refusal: false,
+          text: "Hello! I'm Aadithya Aman's portfolio assistant. Ask me anything about his 6+ years in software & AI engineering, his 189+ multi-agent platform at Harman, his tech stack, or his education and AWS certification."
+        };
+      }
+
+      if (q.includes('education') || q.includes('degree') || q.includes('college') || q.includes('sapthagiri') || q.includes('2020')) {
+        return {
+          refusal: false,
+          text: "Aadithya earned his Bachelor of Engineering in Information Science from Sapthagiri College of Engineering, Bengaluru, graduating in May 2020."
+        };
+      }
+
+      if (q.includes('certif') || q.includes('practitioner') || (q.includes('aws') && q.includes('2025'))) {
+        return {
+          refusal: false,
+          text: "Aadithya holds the AWS Certified AI Practitioner certification from Amazon Web Services, earned in December 2025."
+        };
+      }
+
+      if (q.includes('kata') || q.includes('firecracker') || q.includes('microvm') || q.includes('sandbox') || q.includes('local llm')) {
+        return {
+          refusal: false,
+          text: "At Harman International, Aadithya is deploying local LLMs on Intel Xeon servers inside isolated microVMs using Kata Containers and Firecracker—enforcing execution safety at the VM layer rather than relying solely on prompt guardrails."
+        };
+      }
+
+      if (q.includes('rag') || q.includes('langgraph') || q.includes('agent') || q.includes('189') || q.includes('litellm') || q.includes('langfuse')) {
+        return {
+          refusal: false,
+          text: "As Senior Software Engineer (AI Full-Stack) at Harman, Aadithya led 6 engineers to consolidate 189+ multi-agent workflows into a unified portal for 10,000+ active users. He engineered custom RAG chunking with Pinecone, Qdrant, and PGVector, routed LLMs with LiteLLM & OmniRouter, and monitored performance with Langfuse."
+        };
+      }
+
+      if (q.includes('frontend') || q.includes('react') || q.includes('next') || q.includes('tailwind') || q.includes('figma') || q.includes('ui')) {
+        return {
+          refusal: false,
+          text: "Aadithya builds accessible, high-performance UIs with React.js, Next.js, TypeScript, Tailwind CSS, and Figma—achieving 40%+ Lighthouse load-time improvements. He also built a 3-phase Agentic UI Delivery Pipeline with automated Playwright verification."
+        };
+      }
+
+      if (q.includes('backend') || q.includes('fastapi') || q.includes('python') || q.includes('cloud') || q.includes('aws') || q.includes('azure')) {
+        return {
+          refusal: false,
+          text: "On the backend and cloud side, Aadithya architects high-throughput FastAPI, Python, Node.js, and GraphQL services backed by PostgreSQL, MongoDB, and Redis, deployed on AWS (EKS, ECS) and Azure (AKS) with hardened RBAC, CORS/CSRF, and GitOps CI/CD."
+        };
+      }
+
+      if (q.includes('2022') || q.includes('2024') || q.includes('recruitment') || q.includes('teams')) {
+        return {
+          refusal: false,
+          text: "From Jan 2022 to Feb 2024 as a Software Engineer at Harman, Aadithya built an AI Recruitment Agent (cutting screening from 2+ weeks to top 10), a Microsoft Teams Call Summarization extension (TeamsJS), and modernized License Manager APIs with Node.js/GraphQL (-38% latency)."
+        };
+      }
+
+      if (q.includes('2020') || q.includes('2021') || q.includes('associate') || q.includes('ionic') || q.includes('mobile')) {
+        return {
+          refusal: false,
+          text: "As an Associate Software Engineer (Dec 2020 – Dec 2021), Aadithya maintained zero-downtime GitOps CI/CD pipelines across AWS and Azure and built cross-platform mobile apps with Angular, Capacitor, and Ionic Framework."
+        };
+      }
+
+      if (q.includes('contact') || q.includes('email') || q.includes('phone') || q.includes('reach') || q.includes('location') || q.includes('bengaluru')) {
+        return {
+          refusal: false,
+          text: "Aadithya Aman is based in Bengaluru, India. You can reach him at aadithya4aman@gmail.com or +91-9591572866."
+        };
+      }
+
+      return {
+        refusal: false,
+        text: "Aadithya Aman is a Full-Stack AI Engineer at Harman International in Bengaluru with 6+ years of software experience (4+ years in GenAI). He specializes in LangGraph multi-agent systems, RAG pipelines, FastAPI, React/Next.js, and AWS/Azure cloud architecture, and is an AWS Certified AI Practitioner."
+      };
+    }
+
+    function askPresetQuestion(question) {
+      openChatDrawer();
+      appendMessage('You', question);
+      const reply = getScopedAnswer(question);
+      appendMessage('Aadithya AI', reply.text, reply.refusal);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const question = chatInput.value.trim();
+      if (!question) return;
+      chatInput.value = '';
+      appendMessage('You', question);
+      const reply = getScopedAnswer(question);
+      appendMessage('Aadithya AI', reply.text, reply.refusal);
+    }
+  </script>
+
+
+</body></html>
