@@ -1,6 +1,6 @@
 'use client';
 
-import { MessageSquare } from 'lucide-react';
+import { Sparkles} from 'lucide-react';
 
 interface ChatCalloutProps {
   onOpenChat: () => void;
@@ -27,7 +27,7 @@ export function ChatCallout({ onOpenChat }: ChatCalloutProps) {
           onClick={onOpenChat}
           className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5 sm:py-4 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-sm font-bold border border-accent-crimson transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <MessageSquare className="w-5 h-5 shrink-0" aria-hidden="true" />
+          <Sparkles className="w-5 h-5 shrink-0" aria-hidden="true" />
           <span>Talk to Me</span>
         </button>
       </div>

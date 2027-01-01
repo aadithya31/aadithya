@@ -212,7 +212,7 @@ export function KineticHero({ onOpenChat }: KineticHeroProps) {
                 className="w-full sm:w-auto min-h-12 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-sm font-bold border border-accent-crimson transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>Ask AI About Me</span>
+                <span>Talk to Me</span>
               </button>
 
               <a

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { Menu, MessageSquare, X } from 'lucide-react';
+import { Menu, MessageSquare, Sparkles, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { PROFILE } from '@/lib/profile-data';
 
@@ -64,9 +64,9 @@ export function Navbar({ onOpenChat }: NavbarProps) {
             }}
             className="inline-flex items-center justify-center gap-2 min-h-11 px-3.5 sm:px-5 md:px-6 py-2 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-xs md:text-sm font-bold border border-accent-crimson transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary whitespace-nowrap shrink-0 cursor-pointer"
           >
-            <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span className="sm:hidden">Chat</span>
-            <span className="hidden sm:inline">Chat About Me</span>
+            {/* <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" /> */}
+            <Sparkles className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Talk to Me</span>
           </button>
 
           <button
