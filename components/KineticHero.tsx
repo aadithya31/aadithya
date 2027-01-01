@@ -65,11 +65,11 @@ export function KineticHero({ onOpenChat }: KineticHeroProps) {
     setReadout(KINETIC_LETTERS[idx].story);
   };
 
-  // const handleLetterClick = (idx: number) => {
-  //   setActiveIndex(idx);
-  //   setReadout(KINETIC_LETTERS[idx].story);
-  //   triggerLetterWave();
-  // };
+  const handleLetterClick = (idx: number) => {
+    setActiveIndex(idx);
+    setReadout(KINETIC_LETTERS[idx].story);
+    // triggerLetterWave();
+  };
 
   const isWaving = waveTick > 0;
 
