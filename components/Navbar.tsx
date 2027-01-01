@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Menu, MessageSquare, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { PROFILE } from '@/lib/profile-data';
@@ -19,17 +19,26 @@ const NAV_LINKS = [
 export function Navbar({ onOpenChat }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen]);
+
   return (
-    <header className="sticky top-0 z-30 bg-dark-surface-container-lowest/95 backdrop-blur-sm border-b border-grey-rule">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 h-20 flex items-center justify-between gap-6">
+    <header className="sticky top-0 z-30 bg-dark-surface-container-lowest/95 backdrop-blur-sm border-b border-grey-rule pt-[env(safe-area-inset-top)]">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 min-h-16 md:min-h-20 py-2 flex items-center justify-between gap-2 sm:gap-4 md:gap-6">
         <a
           href="#top"
-          className="flex items-center gap-2.5 group whitespace-nowrap shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded-sm"
+          className="flex items-center gap-2 sm:gap-2.5 group whitespace-nowrap shrink-0 min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary rounded-sm"
         >
-          <span className="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-display font-bold text-lg border border-accent-crimson transition-transform duration-150 ease-out group-hover:scale-105">
+          <span className="inline-flex items-center justify-center w-8 h-8 rounded-sm bg-dark-primary-container text-dark-on-primary-container font-display font-bold text-lg border border-accent-crimson transition-transform duration-150 ease-out group-hover:scale-105 shrink-0">
             {PROFILE.monogram}
           </span>
-          <span className="font-label text-sm font-bold text-dark-on-surface tracking-wider">
+          <span className="font-label text-xs sm:text-sm font-bold text-dark-on-surface tracking-wider">
             {PROFILE.brandMark}
           </span>
         </a>
@@ -39,7 +48,7 @@ export function Navbar({ onOpenChat }: NavbarProps) {
             <a
               key={link.href}
               href={link.href}
-              className="font-label text-xs text-grey-score hover:text-dark-primary transition-colors duration-150 whitespace-nowrap shrink-0 relative after:content-[''] after:block after:h-px after:bg-dark-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left"
+              className="font-label text-xs text-grey-score hover:text-dark-primary transition-colors duration-150 whitespace-nowrap shrink-0 py-2 relative after:content-[''] after:block after:h-px after:bg-dark-primary after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-150 after:origin-left"
             >
               {link.label}
             </a>
@@ -49,11 +58,15 @@ export function Navbar({ onOpenChat }: NavbarProps) {
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={onOpenChat}
-            className="inline-flex items-center justify-center gap-2 px-4 md:px-6 py-2.5 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-xs md:text-sm font-bold border border-accent-crimson transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary whitespace-nowrap shrink-0 cursor-pointer"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenChat();
+            }}
+            className="inline-flex items-center justify-center gap-2 min-h-11 px-3.5 sm:px-5 md:px-6 py-2 rounded-full bg-dark-primary-container text-dark-on-primary-container font-label text-xs md:text-sm font-bold border border-accent-crimson transition-transform duration-150 ease-out hover:scale-[1.02] active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-primary whitespace-nowrap shrink-0 cursor-pointer"
           >
             <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
-            <span>Chat About Me</span>
+            <span className="sm:hidden">Chat</span>
+            <span className="hidden sm:inline">Chat About Me</span>
           </button>
 
           <button
@@ -61,9 +74,14 @@ export function Navbar({ onOpenChat }: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md bg-dark-surface-container text-dark-on-surface border border-grey-rule hover:border-dark-primary transition-colors cursor-pointer shrink-0"
+            aria-controls="mobile-primary-nav"
+            className="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-md bg-dark-surface-container text-dark-on-surface border border-grey-rule hover:border-dark-primary transition-colors cursor-pointer shrink-0"
           >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileMenuOpen ? (
+              <X className="w-5 h-5" aria-hidden="true" />
+            ) : (
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -71,6 +89,7 @@ export function Navbar({ onOpenChat }: NavbarProps) {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.nav
+            id="mobile-primary-nav"
             aria-label="Mobile"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -83,7 +102,7 @@ export function Navbar({ onOpenChat }: NavbarProps) {
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className="font-label text-sm text-grey-score hover:text-dark-primary py-2.5 px-2 rounded hover:bg-dark-surface-container-low transition-colors"
+                className="font-label text-sm text-grey-score hover:text-dark-primary min-h-11 flex items-center px-3 rounded hover:bg-dark-surface-container-low transition-colors"
               >
                 {link.label}
               </a>

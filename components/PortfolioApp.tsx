@@ -15,7 +15,7 @@ import { ChatDrawer, type ChatMessage } from './ChatDrawer';
 const WELCOME_MESSAGE: ChatMessage = {
   id: 'welcome',
   role: 'assistant',
-  text: "Hi! I can answer questions about Aadithya Aman's experience at Harman International, his AI & Full-Stack tech stack, education, and AWS certification. Questions unrelated to Aadithya will be declined.",
+  text: "Hi, I'm Aadithya! Ask me anything about my work at Harman International, my AI & Full-Stack tech stack, multi-agent & RAG systems, education, or AWS certification. I keep this chat strictly focused on my portfolio.",
 };
 
 export function PortfolioApp() {
@@ -79,6 +79,7 @@ export function PortfolioApp() {
       const data = (await response.json().catch(() => null)) as {
         reply?: string;
         isRefusal?: boolean;
+        sources?: ChatMessage['sources'];
         error?: string;
       } | null;
 
@@ -105,8 +106,9 @@ export function PortfolioApp() {
           role: 'assistant',
           text:
             data?.reply ||
-            "I'm strictly scoped to Aadithya Aman's portfolio. Please try asking about his experience, skills, education, or certification.",
+            "I keep this chat strictly focused on my portfolio. Feel free to ask me about my experience, skills, education, or AWS certification.",
           isRefusal: Boolean(data?.isRefusal),
+          sources: Array.isArray(data?.sources) ? data.sources : undefined,
         },
       ]);
     } catch (err) {
@@ -141,7 +143,7 @@ export function PortfolioApp() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen crimson-atmosphere flex flex-col">
+      <div className="min-h-dvh crimson-atmosphere flex flex-col">
         <Navbar onOpenChat={openChat} />
 
         <main id="top" className="flex-1">

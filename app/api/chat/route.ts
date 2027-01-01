@@ -1,19 +1,71 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getGeminiClient } from '@/lib/gemini';
-import { PROFILE_SYSTEM_CONTEXT } from '@/lib/profile-data';
 
 interface ChatHistoryItem {
   role: 'user' | 'assistant';
   text: string;
 }
 
-interface ScopedChatResult {
-  reply: string;
-  isRefusal: boolean;
+export interface RagSourceItem {
+  chunk_id: number;
+  document_slug: string;
+  document_title: string;
+  category: string;
+  section_title: string;
+  snippet: string;
+  vector_score: number;
+  lexical_score: number;
+  rrf_score: number;
+}
+
+interface BackendChatResponse {
+  reply?: string;
+  isRefusal?: boolean;
+  sources?: RagSourceItem[];
+  provider?: string;
+  model?: string;
+  retrievalMode?: string;
+  latencyMs?: number;
+  error?: string;
+  detail?: string;
 }
 
 const MAX_MESSAGE_LENGTH = 800;
 const MAX_HISTORY_ITEMS = 8;
+
+const PLACEHOLDER_KEYS = new Set([
+  '',
+  'my_gemini_api_key',
+  'your_gemini_api_key',
+  'my_openai_api_key',
+  'your_openai_api_key',
+]);
+
+function getCleanKey(raw: string | undefined): string {
+  const val = (raw ?? '').trim();
+  return PLACEHOLDER_KEYS.has(val.toLowerCase()) ? '' : val;
+}
+
+function getBackendBaseUrl(): string {
+  return (process.env.PORTFOLIO_BACKEND_URL || 'http://127.0.0.1:8000').replace(/\/+$/, '');
+}
+
+export async function GET() {
+  const backendUrl = getBackendBaseUrl();
+  try {
+    const res = await fetch(`${backendUrl}/health`, { cache: 'no-store' });
+    const data = await res.json();
+    return NextResponse.json({ backendUrl, ...data }, { status: res.status });
+  } catch {
+    return NextResponse.json(
+      {
+        status: 'offline',
+        backendUrl,
+        error: `Cannot reach portfolio-backend at ${backendUrl}. Start FastAPI on port 8000.`,
+      },
+      { status: 503 }
+    );
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -40,7 +92,8 @@ export async function POST(req: NextRequest) {
               item !== null &&
               ((item as ChatHistoryItem).role === 'user' ||
                 (item as ChatHistoryItem).role === 'assistant') &&
-              typeof (item as ChatHistoryItem).text === 'string'
+              typeof (item as ChatHistoryItem).text === 'string' &&
+              (item as ChatHistoryItem).text.trim().length > 0
           )
           .slice(-MAX_HISTORY_ITEMS)
           .map((item) => ({
@@ -49,92 +102,61 @@ export async function POST(req: NextRequest) {
           }))
       : [];
 
-    const conversationContext =
-      history.length > 0
-        ? `RECENT CONVERSATION:\n${history
-            .map((h) => `${h.role === 'user' ? 'Visitor' : 'Assistant'}: ${h.text}`)
-            .join('\n')}\n\nNEW VISITOR QUESTION:\n${message}`
-        : message;
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
 
-    const ai = getGeminiClient();
+    const geminiKey = getCleanKey(process.env.GEMINI_API_KEY);
+    const openaiKey = getCleanKey(process.env.OPENAI_API_KEY);
+    if (geminiKey) headers['X-Gemini-Api-Key'] = geminiKey;
+    if (openaiKey) headers['X-OpenAI-Api-Key'] = openaiKey;
 
-    const interaction = await ai.interactions.create({
-      model: 'gemini-helium',
-      system_instruction: PROFILE_SYSTEM_CONTEXT,
-      input: conversationContext,
-      generation_config: {
-        thinking_level: 'low',
-      },
-      response_format: {
-        type: 'text',
-        mime_type: 'application/json',
-        schema: {
-          type: 'object',
-          properties: {
-            reply: {
-              type: 'string',
-              description:
-                'Direct, helpful plain-text answer strictly scoped to Aadithya Aman, or a polite refusal redirecting back to his portfolio.',
-            },
-            isRefusal: {
-              type: 'boolean',
-              description:
-                'True if the question is unrelated to Aadithya Aman and was declined; false otherwise.',
-            },
-          },
-          required: ['reply', 'isRefusal'],
-        },
-      },
-      store: false,
-    });
-
-    const rawText = interaction.output_text?.trim();
-    if (!rawText) {
-      return NextResponse.json(
-        { error: 'The assistant returned an empty response. Please try again.' },
-        { status: 502 }
-      );
-    }
-
-    let parsed: ScopedChatResult;
+    const backendUrl = getBackendBaseUrl();
+    let backendRes: Response;
     try {
-      const json = JSON.parse(rawText) as Partial<ScopedChatResult>;
-      parsed = {
-        reply: typeof json.reply === 'string' ? json.reply : rawText,
-        isRefusal: Boolean(json.isRefusal),
-      };
+      backendRes = await fetch(`${backendUrl}/api/chat`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ message, history }),
+        cache: 'no-store',
+      });
     } catch {
-      parsed = {
-        reply: rawText,
-        isRefusal: false,
-      };
-    }
-
-    return NextResponse.json(parsed);
-  } catch (err) {
-    const errorMessage = err instanceof Error ? err.message : 'Unexpected server error.';
-    const lower = errorMessage.toLowerCase();
-
-    if (lower.includes('api key') || lower.includes('permission_denied') || lower.includes('api_key_invalid')) {
       return NextResponse.json(
         {
-          error:
-            'The AI assistant is temporarily unavailable. Please verify that GEMINI_API_KEY is configured in Settings > Secrets.',
+          error: `Cannot connect to the FastAPI + PGVector RAG backend at ${backendUrl}. Ensure portfolio-backend is running.`,
         },
         { status: 503 }
       );
     }
 
-    if (lower.includes('resource_exhausted') || lower.includes('429')) {
+    const data = (await backendRes.json().catch(() => null)) as BackendChatResponse | null;
+
+    if (!backendRes.ok) {
+      const errMsg =
+        data?.error ||
+        data?.detail ||
+        'The FastAPI RAG assistant encountered an error. Please try again.';
+      return NextResponse.json({ error: errMsg }, { status: backendRes.status });
+    }
+
+    if (!data?.reply) {
       return NextResponse.json(
-        {
-          error: 'Rate limit reached for the AI assistant. Please wait a moment and try again.',
-        },
-        { status: 429 }
+        { error: 'The RAG backend returned an empty response. Please try again.' },
+        { status: 502 }
       );
     }
 
-    console.error('[api/chat] Error:', err);
+    return NextResponse.json({
+      reply: data.reply,
+      isRefusal: Boolean(data.isRefusal),
+      sources: Array.isArray(data.sources) ? data.sources : [],
+      provider: data.provider ?? 'rag',
+      model: data.model ?? '',
+      retrievalMode: data.retrievalMode ?? 'hybrid_pgvector_rrf',
+      latencyMs: data.latencyMs ?? 0,
+    });
+  } catch (err) {
+    console.error('[api/chat] Proxy error:', err);
     return NextResponse.json(
       { error: 'Unable to reach the AI assistant right now. Please try again.' },
       { status: 500 }

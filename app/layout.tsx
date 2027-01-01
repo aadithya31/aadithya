@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Space_Grotesk, Ubuntu, Space_Mono } from 'next/font/google';
 import './globals.css';
 
@@ -23,19 +23,26 @@ const spaceMono = Space_Mono({
   display: 'swap',
 });
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#1E0F0F',
+};
+
 export const metadata: Metadata = {
-  title: 'Aadithya Aman — Full-Stack AI Engineer',
+  title: 'Aadithya Aman - Full-Stack AI Engineer',
   description:
     'Interactive portfolio and scoped AI assistant for Aadithya Aman, Full-Stack AI Engineer specializing in LangGraph multi-agent systems, RAG pipelines, FastAPI, React/Next.js, and AWS/Azure cloud architecture.',
   openGraph: {
-    title: 'Aadithya Aman — Full-Stack AI Engineer',
+    title: 'Aadithya Aman - Full-Stack AI Engineer',
     description:
       'Interactive portfolio and scoped AI assistant for Aadithya Aman, Full-Stack AI Engineer specializing in LangGraph multi-agent systems, RAG pipelines, FastAPI, React/Next.js, and AWS/Azure cloud architecture.',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Aadithya Aman — Full-Stack AI Engineer',
+    title: 'Aadithya Aman - Full-Stack AI Engineer',
     description:
       'Interactive portfolio and scoped AI assistant for Aadithya Aman, Full-Stack AI Engineer specializing in LangGraph multi-agent systems, RAG pipelines, FastAPI, React/Next.js, and AWS/Azure cloud architecture.',
   },
