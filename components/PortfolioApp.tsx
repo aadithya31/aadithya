@@ -18,12 +18,20 @@ const WELCOME_MESSAGE: ChatMessage = {
   text: "Hi, I'm Aadithya! Ask me anything about my work at Harman International, my AI & Full-Stack tech stack, multi-agent & RAG systems, education, or AWS certification. I keep this chat strictly focused on my portfolio.",
 };
 
+function createChatSessionId(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `ses_${crypto.randomUUID().replace(/-/g, '')}`;
+  }
+  return `ses_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+}
+
 export function PortfolioApp() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([WELCOME_MESSAGE]);
   const [loading, setLoading] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
   const messagesRef = useRef<ChatMessage[]>(messages);
+  const sessionIdRef = useRef<string>(createChatSessionId());
 
   useEffect(() => {
     messagesRef.current = messages;
@@ -40,6 +48,7 @@ export function PortfolioApp() {
   const handleClearConversation = useCallback(() => {
     abortRef.current?.abort();
     setLoading(false);
+    sessionIdRef.current = createChatSessionId();
     setMessages([WELCOME_MESSAGE]);
   }, []);
 
@@ -72,6 +81,7 @@ export function PortfolioApp() {
         body: JSON.stringify({
           message: text,
           history: historySnapshot,
+          sessionId: sessionIdRef.current,
         }),
         signal: controller.signal,
       });

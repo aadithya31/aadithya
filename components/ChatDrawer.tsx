@@ -7,12 +7,15 @@ import {
   Database,
   GraduationCap,
   Loader2,
+  Mic,
   RotateCcw,
   Send,
   Sparkles,
+  Square,
   X,
 } from 'lucide-react';
 import { PRESET_PROMPTS } from '@/lib/profile-data';
+import { useSpeechToText } from '@/hooks/use-speech-to-text';
 
 export interface RagSource {
   chunk_id: number;
@@ -62,9 +65,29 @@ export function ChatDrawer({
   const [input, setInput] = useState('');
   const scrollEndRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const voiceBaseRef = useRef('');
+
+  const {
+    isSupported: isSpeechSupported,
+    isListening,
+    error: speechError,
+    start: startListening,
+    stop: stopListening,
+    clearError: clearSpeechError,
+  } = useSpeechToText({
+    onTranscript: (transcript) => {
+      const base = voiceBaseRef.current.trimEnd();
+      const combined = base ? `${base} ${transcript}` : transcript;
+      setInput(combined.slice(0, 800));
+    },
+  });
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      stopListening();
+      clearSpeechError();
+      return;
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -84,7 +107,7 @@ export function ChatDrawer({
       window.removeEventListener('keydown', handleKeyDown);
       clearTimeout(focusTimer);
     };
-  }, [open, onClose]);
+  }, [open, onClose, stopListening, clearSpeechError]);
 
   useEffect(() => {
     if (open) {
@@ -92,11 +115,23 @@ export function ChatDrawer({
     }
   }, [messages, loading, open]);
 
+  const handleToggleMic = () => {
+    if (loading) return;
+    if (isListening) {
+      stopListening();
+    } else {
+      voiceBaseRef.current = input;
+      startListening();
+    }
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (isListening) stopListening();
     const trimmed = input.trim();
     if (!trimmed || loading) return;
     setInput('');
+    voiceBaseRef.current = '';
     onSendMessage(trimmed);
   };
 
@@ -280,24 +315,63 @@ export function ChatDrawer({
               onSubmit={handleSubmit}
               className="px-4 sm:px-6 pt-3.5 sm:pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-grey-rule bg-dark-surface-container-low flex flex-col gap-2 shrink-0"
             >
-              <label
-                htmlFor="portfolio-chat-input"
-                className="font-label text-xs text-grey-score"
-              >
-                Ask me a question
-              </label>
+              <div className="flex items-center justify-between gap-2 min-h-4">
+                <label
+                  htmlFor="portfolio-chat-input"
+                  className="font-label text-xs text-grey-score"
+                >
+                  Ask me a question
+                </label>
+                {isListening && (
+                  <span
+                    role="status"
+                    aria-live="polite"
+                    className="font-label text-[11px] text-dark-error"
+                  >
+                    Listening...
+                  </span>
+                )}
+              </div>
               <div className="flex items-center gap-2">
                 <input
                   ref={inputRef}
                   id="portfolio-chat-input"
                   type="text"
                   value={input}
-                  onChange={(e) => setInput(e.target.value)}
-                  placeholder="e.g., How did you scale to 10,000+ users?"
+                  onChange={(e) => {
+                    if (speechError) clearSpeechError();
+                    setInput(e.target.value);
+                  }}
+                  placeholder={
+                    isListening
+                      ? 'Listening... speak your question'
+                      : 'e.g., How did you scale to 10,000+ users?'
+                  }
                   maxLength={800}
                   disabled={loading}
                   className="flex-1 min-w-0 min-h-11 px-3.5 sm:px-4 py-2.5 rounded bg-dark-surface-container text-dark-on-surface placeholder:text-grey-score border border-grey-rule font-body text-base sm:text-[15px] focus:border-accent-crimson focus:ring-1 focus:ring-accent-crimson focus:outline-none disabled:opacity-60"
                 />
+                {isSpeechSupported && (
+                  <button
+                    type="button"
+                    onClick={handleToggleMic}
+                    disabled={loading}
+                    aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
+                    aria-pressed={isListening}
+                    title={isListening ? 'Stop listening' : 'Ask with voice'}
+                    className={`inline-flex items-center justify-center w-11 h-11 rounded-full border transition-colors duration-150 shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed ${
+                      isListening
+                        ? 'bg-dark-error-container/40 text-dark-error border-dark-error animate-pulse motion-reduce:animate-none'
+                        : 'bg-dark-surface-container text-dark-on-surface border-grey-rule hover:border-dark-primary hover:text-dark-primary'
+                    }`}
+                  >
+                    {isListening ? (
+                      <Square className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                    ) : (
+                      <Mic className="w-4 h-4" aria-hidden="true" />
+                    )}
+                  </button>
+                )}
                 <button
                   type="submit"
                   disabled={loading || !input.trim()}
@@ -308,6 +382,15 @@ export function ChatDrawer({
                   <span className="sr-only sm:hidden">Send message</span>
                 </button>
               </div>
+              {speechError && (
+                <p
+                  role="status"
+                  aria-live="polite"
+                  className="font-label text-[11px] text-dark-error"
+                >
+                  {speechError}
+                </p>
+              )}
             </form>
           </motion.div>
         </div>

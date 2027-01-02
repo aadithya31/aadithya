@@ -38,6 +38,10 @@ const PLACEHOLDER_KEYS = new Set([
   'your_gemini_api_key',
   'my_openai_api_key',
   'your_openai_api_key',
+  'my_opencode_api_key',
+  'your_opencode_api_key',
+  'my_llm_api_key',
+  'your_llm_api_key',
 ]);
 
 function getCleanKey(raw: string | undefined): string {
@@ -72,6 +76,7 @@ export async function POST(req: NextRequest) {
     const body = (await req.json().catch(() => null)) as {
       message?: unknown;
       history?: unknown;
+      sessionId?: unknown;
     } | null;
 
     const rawMessage = typeof body?.message === 'string' ? body.message.trim() : '';
@@ -106,8 +111,14 @@ export async function POST(req: NextRequest) {
       'Content-Type': 'application/json',
     };
 
+    const sessionId =
+      typeof body?.sessionId === 'string' ? body.sessionId.trim().slice(0, 128) : '';
+    if (sessionId) headers['X-Session-Id'] = sessionId;
+
     const geminiKey = getCleanKey(process.env.GEMINI_API_KEY);
-    const openaiKey = getCleanKey(process.env.OPENAI_API_KEY);
+    const openaiKey = getCleanKey(
+      process.env.OPENAI_API_KEY || process.env.LLM_API_KEY || process.env.OPENCODE_API_KEY
+    );
     if (geminiKey) headers['X-Gemini-Api-Key'] = geminiKey;
     if (openaiKey) headers['X-OpenAI-Api-Key'] = openaiKey;
 
